@@ -5,11 +5,12 @@
  *   1. 建节点、串成链
  *   2. 遍历打印
  *   3. 头插（insert_front）
- *   4. 按值删除第一个匹配（delete_value）
- *   5. 整条链释放（free_list）
+ *   4. 尾插（insert_back）
+ *   5. 按值删除第一个匹配（delete_value）
+ *   6. 整条链释放（free_list）
  *
  * 编译：gcc -Wall -Wextra main.c -o linkedlist
- * 运行：./linkedlist，输入要删除的值
+ * 运行：./linkedlist，输入一个值，会被追加到链尾
  */
 
 #include <stdio.h>
@@ -31,6 +32,29 @@ struct node *insert_front(struct node *head, int v)
     n->data = v;
     n->next = head;
     return n;
+}
+
+/* 尾插：新节点接到链尾，返回头（空链时新节点就是整条链） */
+struct node *insert_back(struct node *head, int v)
+{
+    struct node *i = (struct node *)malloc(sizeof(struct node));
+    if (i == NULL) {
+        printf("申请失败\n");
+        return head;
+    }
+    i->data = v;
+
+    if (head == NULL) {
+        return i;               /* 空链：新节点就是链 */
+    }
+
+    struct node *p = head;
+    while (p->next != NULL) {   /* 停在最后一个节点上 */
+        p = p->next;
+    }
+    p->next = i;
+    i->next = NULL;
+    return head;
 }
 
 /* 删除第一个值为 v 的节点，返回新的头；找不到就原样返回 */
@@ -106,10 +130,10 @@ int main(void)
     /* 头插 30，链变成 30 -> 10 -> 20 */
     head = insert_front(head, 30);
 
-    printf("要删除的值：");
+    printf("追加到链尾的值：");
     scanf("%d", &i);
 
-    head = delete_value(head, i);
+    head = insert_back(head, i);
     print_list(head);
 
     free_list(head);
