@@ -14,4 +14,6 @@ struct contact *delete_contact(struct contact *head, const char *name);
 int             save_contacts(struct contact *head, const char *filename);
 struct contact *load_contacts(struct contact *head, const char *filename);
 void            free_contacts(struct contact *head);
+int modify_contact(struct contact *head, const char *name, const char *newphone);
 #endif
+

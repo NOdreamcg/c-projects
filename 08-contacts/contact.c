@@ -40,7 +40,18 @@ struct contact *find_contact(struct contact *head, const char *name)
     
     return NULL;
 }
-
+int modify_contact(struct contact *head, const char *name, const char *newphone){
+	
+	struct contact *p = find_contact(head, name);
+	if(p==NULL)	{
+	return 0;
+	} 
+	else {
+	strcpy(p->phone ,newphone);
+	return 1;
+	}
+	
+}
 
 struct contact *delete_contact(struct contact *head, const char *name)
 {   struct contact *p=head;
